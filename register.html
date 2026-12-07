@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Smart Attendance System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 25%, #2d1b69 50%, #11998e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .registration-container {
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b69 100%);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid #00d4aa;
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .registration-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(0, 212, 170, 0.8);
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #e3f2fd;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00d4aa;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(0, 212, 170, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border: 2px dashed rgba(0, 212, 170, 0.5);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 60px;
+        }
+
+        .file-input-display:hover {
+            border-color: #00d4aa;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .file-input-display i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: #00d4aa;
+        }
+
+        .preview-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 2px solid #00d4aa;
+            box-shadow: 0 5px 15px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 2px solid #00d4aa;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 212, 170, 0.6);
+            background: linear-gradient(135deg, #00d4aa 0%, #667eea 100%);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link a {
+            color: #00d4aa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 212, 170, 0.8);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            color: #4caf50;
+        }
+
+        .alert-error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #f44336;
+        }
+
+        .requirements {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .requirements h3 {
+            color: #00d4aa;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .requirements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirements li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            color: #e3f2fd;
+        }
+
+        .requirements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d4aa;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .registration-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> Student Registration</h1>
+            <p>Register yourself for face recognition attendance</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-triangle' }}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="requirements">
+            <h3><i class="fas fa-info-circle"></i> Requirements</h3>
+            <ul>
+                <li>Roll number must be exactly 12 digits</li>
+                <li>Photo must contain only one clear face</li>
+                <li>Supported formats: JPG, PNG, GIF, HEIC</li>
+                <li>Maximum file size: 16MB</li>
+                <li>Face should be well-lit and clearly visible</li>
+            </ul>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" id="registrationForm">
+            <div class="form-group">
+                <label for="roll_no">
+                    <i class="fas fa-id-card"></i> Roll Number
+                </label>
+                <input type="text" 
+                       id="roll_no" 
+                       name="roll_no" 
+                       placeholder="Enter your 12-digit roll number"
+                       pattern="[0-9]{12}"
+                       maxlength="12"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i> Full Name
+                </label>
+                <input type="text" 
+                       id="name" 
+                       name="name" 
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="photo">
+                    <i class="fas fa-camera"></i> Profile Photo
+                </label>
+                <div class="file-input-wrapper">
+                    <input type="file" 
+                           id="photo" 
+                           name="photo" 
+                           class="file-input"
+                           accept="image/*,.heic"
+                           required>
+                    <div class="file-input-display" id="fileDisplay">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click to upload your photo</span>
+                    </div>
+                </div>
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <i class="fas fa-user-check"></i>
+                <span>Register Student</span>
+            </button>
+        </form>
+
+        <div class="back-link">
+            <a href="{{ url_for('index') }}">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // File input handling
+        const fileInput = document.getElementById('photo');
+        const fileDisplay = document.getElementById('fileDisplay');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Update display text
+                fileDisplay.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${file.name}</span>
+                `;
+                
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Form validation
+        const form = document.getElementById('registrationForm');
+        const rollInput = document.getElementById('roll_no');
+        const nameInput = document.getElementById('name');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Roll number validation
+        rollInput.addEventListener('input', function(e) {
+            // Only allow digits
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            
+            // Limit to 12 digits
+            if (e.target.value.length > 12) {
+                e.target.value = e.target.value.slice(0, 12);
+            }
+        });
+
+        // Name validation
+        nameInput.addEventListener('input', function(e) {
+            // Only allow letters and spaces
+            e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            const rollNo = rollInput.value.trim();
+            const name = nameInput.value.trim();
+            const photo = fileInput.files[0];
+
+            // Validate roll number
+            if (rollNo.length !== 12) {
+                e.preventDefault();
+                alert('Roll number must be exactly 12 digits');
+                return;
+            }
+
+            // Validate name
+            if (name.length < 2) {
+                e.preventDefault();
+                alert('Please enter a valid name');
+                return;
+            }
+
+            // Validate photo
+            if (!photo) {
+                e.preventDefault();
+                alert('Please select a photo');
+                return;
+            }
+
+            // Check file size (16MB)
+            if (photo.size > 16 * 1024 * 1024) {
+                e.preventDefault();
+                alert('Photo size must be less than 16MB');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Processing...</span>
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 25%, #2d1b69 50%, #11998e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .success-container {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 2px solid #00d4aa;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #4caf50;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .success-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00d4aa;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-subtitle {
+            font-size: 1.2rem;
+            color: #4caf50;
+            margin-bottom: 30px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #00d4aa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+            animation: cardGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.3); }
+            100% { box-shadow: 0 0 30px rgba(0, 212, 170, 0.6); }
+        }
+
+        .student-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00d4aa;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+        }
+
+        .student-avatar {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+            display: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .student-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .student-roll {
+            font-size: 1.3rem;
+            color: #00d4aa;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 212, 170, 0.5);
+        }
+
+        .registration-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(76, 175, 80, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid #4caf50;
+        }
+
+        .status-icon {
+            font-size: 1.2rem;
+            color: #4caf50;
+            animation: checkmark 1s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .status-text {
+            font-size: 1rem;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .info-message {
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #ffffff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            color: #00d4aa;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid #00d4aa;
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+            animation: pulse 1s infinite;
+        }
+
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid #4caf50;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.8);
+        }
+
+        .college-info {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .college-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00d4aa;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(0, 212, 170, 0.8);
+        }
+
+        .college-motto {
+            font-size: 0.9rem;
+            color: #ffffff;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .success-container {
+                padding: 20px 15px;
+                margin: 10px;
+                max-width: 100%;
+                width: calc(100% - 20px);
+            }
+            
+            .success-title {
+                font-size: 1.6rem;
+                line-height: 1.2;
+            }
+            
+            .student-name {
+                font-size: 1.3rem;
+                line-height: 1.2;
+            }
+            
+            .student-roll {
+                font-size: 1rem;
+                word-break: break-all;
+            }
+            
+            .college-name {
+                font-size: 1.1rem;
+                line-height: 1.2;
+            }
+            
+            .info-message {
+                font-size: 0.9rem;
+                padding: 12px;
+                line-height: 1.4;
+            }
+            
+            .countdown {
+                position: fixed;
+                bottom: 80px;
+                right: 10px;
+                left: 10px;
+                text-align: center;
+                font-size: 1rem;
+            }
+            
+            .back-button {
+                position: fixed;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .success-title {
+                font-size: 1.4rem;
+            }
+            
+            .student-name {
+                font-size: 1.2rem;
+            }
+            
+            .college-name {
+                font-size: 1rem;
+            }
+            
+            .student-photo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="college-info">
+            <div class="college-name">Lords Institute of Engineering & Technology</div>
+            <div class="college-motto">Excellence in Education</div>
+        </div>
+
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <h1 class="success-title">Registration Successful!</h1>
+        <p class="success-subtitle">Welcome to the Smart Attendance System</p>
+
+        <div class="student-card">
+            <img src="{{ url_for('serve_image', filename=roll_no + ' (' + name + ').jpg') }}" 
+                 alt="Student Photo" class="student-photo" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="student-avatar">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            
+            <div class="student-name">{{ name }}</div>
+            <div class="student-roll">Roll No: {{ roll_no }}</div>
+            
+            <div class="registration-status">
+                <span class="status-icon">
+                    <i class="fas fa-check"></i>
+                </span>
+                <span class="status-text">Successfully Registered</span>
+            </div>
+        </div>
+
+        <div class="info-message">
+            <i class="fas fa-info-circle"></i>
+            Your face has been registered in the system. You can now mark attendance using face recognition.
+        </div>
+    </div>
+
+    <div class="countdown" id="countdown">
+        Redirecting in <span id="timer">15</span>s
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+    <script>
+        let timeLeft = 15;
+        const timerElement = document.getElementById('timer');
+        const countdownElement = document.getElementById('countdown');
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                countdownElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+                window.location.href = '{{ url_for("index") }}';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

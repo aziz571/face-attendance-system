@@ -1,0 +1,174 @@
+{
+    "Monday": [
+        {
+            "subject": "ES&IoT",
+            "start": "09:30",
+            "end": "10:30"
+        },
+        {
+            "subject": "CC",
+            "start": "10:30",
+            "end": "11:30"
+        },
+        {
+            "subject": "BDA",
+            "start": "11:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "RER",
+            "start": "13:30",
+            "end": "14:30"
+        },
+        {
+            "subject": "IS",
+            "start": "14:30",
+            "end": "15:30"
+        },
+        {
+            "subject": "coding",
+            "start": "21:00",
+            "end": "22:30"
+        }
+    ],
+    "Tuesday": [
+        {
+            "subject": "IS",
+            "start": "09:30",
+            "end": "10:30"
+        },
+        {
+            "subject": "RER",
+            "start": "10:30",
+            "end": "11:30"
+        },
+        {
+            "subject": "ES&IoT",
+            "start": "11:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "ES&IoT Lab",
+            "start": "13:30",
+            "end": "16:30"
+        }
+    ],
+    "Wednesday": [
+        {
+            "subject": "CC",
+            "start": "09:30",
+            "end": "10:30"
+        },
+        {
+            "subject": "IS",
+            "start": "10:30",
+            "end": "11:30"
+        },
+        {
+            "subject": "ES&IoT",
+            "start": "11:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "BDA",
+            "start": "13:30",
+            "end": "14:30"
+        },
+        {
+            "subject": "RER",
+            "start": "14:30",
+            "end": "15:30"
+        },
+        {
+            "subject": "Sports",
+            "start": "15:30",
+            "end": "16:30"
+        }
+    ],
+    "Thursday": [
+        {
+            "subject": "BDA",
+            "start": "09:30",
+            "end": "10:30"
+        },
+        {
+            "subject": "CC",
+            "start": "10:30",
+            "end": "11:30"
+        },
+        {
+            "subject": "RER",
+            "start": "11:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "ES&IoT",
+            "start": "13:30",
+            "end": "14:30"
+        },
+        {
+            "subject": "BDA",
+            "start": "14:30",
+            "end": "15:30"
+        },
+        {
+            "subject": "Library",
+            "start": "15:30",
+            "end": "16:30"
+        }
+    ],
+    "Friday": [
+        {
+            "subject": "CC",
+            "start": "09:30",
+            "end": "10:30"
+        },
+        {
+            "subject": "BDA",
+            "start": "10:30",
+            "end": "11:30"
+        },
+        {
+            "subject": "IS",
+            "start": "11:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "Namaz",
+            "start": "13:30",
+            "end": "14:30"
+        },
+        {
+            "subject": "ES&IoT",
+            "start": "14:30",
+            "end": "15:30"
+        },
+        {
+            "subject": "CC",
+            "start": "15:30",
+            "end": "16:30"
+        }
+    ],
+    "Saturday": [
+        {
+            "subject": "BDA Lab",
+            "start": "09:30",
+            "end": "12:30"
+        },
+        {
+            "subject": "IS",
+            "start": "13:30",
+            "end": "14:30"
+        },
+        {
+            "subject": "CC",
+            "start": "14:30",
+            "end": "15:30"
+        },
+        {
+            "subject": "Mentoring",
+            "start": "15:30",
+            "end": "16:30"
+        }
+    ]
+}
